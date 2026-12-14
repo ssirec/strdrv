@@ -1,8 +1,8 @@
 
 ---
-const title = "MEDIASERVIS – SIRSA d.o.o. | Nova Gorica";
+const title = "MEDIASERVIS | Nova Gorica";
 const description =
-  "MEDIASERVIS – SIRSA d.o.o., Ulica Tolminskih puntarjev 4, Nova Gorica. Kontaktirajte nas prek spletnega klepeta ali nas obiščite.";
+  "MEDIASERVIS v Novi Gorici. Informacije, kontakt in lokacija podjetja na Ulici Tolminskih puntarjev 4.";
 const chatUrl = "https://tawk.to/chat/56c73659b74a0813627d275c/1gsshkkuq";
 ---
 
@@ -161,8 +161,8 @@ const chatUrl = "https://tawk.to/chat/56c73659b74a0813627d275c/1gsshkkuq";
         <h1>Dobrodošli v MEDIASERVIS</h1>
 
         <p class="intro">
-          Za informacije o naši ponudbi in storitvah nas kontaktirajte
-          prek spletnega klepeta ali nas obiščite v Novi Gorici.
+          Za informacije nas kontaktirajte prek spletnega klepeta
+  ali nas obiščite na naši lokaciji v Novi Gorici.
         </p>
 
         <section class="card">
@@ -190,9 +190,25 @@ const chatUrl = "https://tawk.to/chat/56c73659b74a0813627d275c/1gsshkkuq";
             document
               .getElementById("directions-button")
               ?.addEventListener("click", function () {
-                gtag("event", "conversion", {
-                  send_to: "AW-18538263500/5X0OCKeZzbkdEMzn3YdF",
-                });
+                <script is:inline>
+  document
+    .getElementById("directions-button")
+    ?.addEventListener("click", function (event) {
+      if (typeof gtag !== "function") return;
+
+      event.preventDefault();
+
+      const url = this.href;
+
+      gtag("event", "conversion", {
+        send_to: "AW-18538263500/5X0OCKeZzbkdEMzn3YdF",
+        event_callback: function () {
+          window.open(url, "_blank", "noopener,noreferrer");
+        },
+        event_timeout: 1500,
+      });
+    });
+</script>
               });
           </script>
 
