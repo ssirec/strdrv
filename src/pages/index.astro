@@ -113,6 +113,32 @@ const chatUrl = "https://tawk.to/chat/56c73659b74a0813627d275c/1gsshkkuq";
         margin-top: 15px;
       }
 
+      .map-placeholder {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 380px;
+        margin-top: 15px;
+        border-radius: 10px;
+        background: #e8edf2;
+      }
+
+      .map-placeholder button {
+        background: #1769aa;
+        color: white;
+        border: 0;
+        border-radius: 8px;
+        padding: 13px 22px;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .map-placeholder button:hover {
+        background: #105184;
+      }
+
       .chat {
         width: 100%;
         height: 600px;
@@ -136,7 +162,8 @@ const chatUrl = "https://tawk.to/chat/56c73659b74a0813627d275c/1gsshkkuq";
           padding: 20px;
         }
 
-        .map {
+        .map,
+        .map-placeholder {
           height: 300px;
         }
 
@@ -205,14 +232,35 @@ const chatUrl = "https://tawk.to/chat/56c73659b74a0813627d275c/1gsshkkuq";
               });
           </script>
 
-          <iframe
-            class="map"
-            src="https://www.google.com/maps?q=Ulica%20Tolminskih%20puntarjev%204%2C%205000%20Nova%20Gorica%2C%20Slovenija&z=16&output=embed"
-            loading="lazy"
-            allowfullscreen
-            referrerpolicy="no-referrer-when-downgrade"
-            title="MEDIASERVIS – lokacija v Novi Gorici"
-          ></iframe>
+          <div class="map-placeholder" id="map-placeholder">
+            <button
+              type="button"
+              id="load-map"
+              aria-label="Prikaži zemljevid lokacije MEDIASERVIS"
+            >
+              Prikaži zemljevid
+            </button>
+          </div>
+
+          <script is:inline>
+            document
+              .getElementById("load-map")
+              ?.addEventListener("click", function () {
+                const container = document.getElementById("map-placeholder");
+                if (!container) return;
+
+                const iframe = document.createElement("iframe");
+                iframe.className = "map";
+                iframe.src =
+                  "https://www.google.com/maps?q=Ulica%20Tolminskih%20puntarjev%204%2C%205000%20Nova%20Gorica%2C%20Slovenija&z=16&output=embed";
+                iframe.loading = "eager";
+                iframe.allowFullscreen = true;
+                iframe.referrerPolicy = "no-referrer-when-downgrade";
+                iframe.title = "MEDIASERVIS – lokacija v Novi Gorici";
+
+                container.replaceWith(iframe);
+              });
+          </script>
         </section>
 
         <section class="card">
